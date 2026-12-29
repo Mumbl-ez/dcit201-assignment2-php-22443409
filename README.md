@@ -84,3 +84,21 @@ In Product, $name is declared protected, which means it is visible inside Produc
 
 Fatal error: Cannot override final method Product::getSku() in ...\FoodItem.php on line ...
 Because getSku() is marked final in Product, PHP forbids any subclass from changing its implementation. This guarantees that every product's SKU is returned accurately and cannot be altered by a child class.
+
+
+## Question 3: Polymorphism (`q3-polymorphism`)
+
+### Output
+```text
+=== Campus Shop Checkout (Polymorphism) ===
+[MTN MoMo] Paid GHS 250.00 via MTN MoMo (0241234567). Transaction fee: GHS 2.50
+[Card Payment] Paid GHS 250.00 via Card ending in 4821 (Michael Asomani Quaning). Processing fee: GHS 6.25
+[Cash on Delivery] GHS 250.00 due in cash upon delivery to Bani Hostel, University of Ghana. No transaction fee.
+```
+
+### Answer
+How checkout() gives a different result for each object without changing its code: 
+checkout() type-hints the PaymentMethod interface instead of a specific class. At runtime, PHP uses dynamic dispatch (polymorphism) to call the getName() and pay() implementations belonging to whichever concrete object (MobileMoney, CardPayment, or CashOnDelivery) was passed in.
+
+Adding a new payment type (e.g., a Gift Voucher):
+To support a new payment method, I would only need to create a new class (e.g., GiftVoucher) that implements PaymentMethod and defines getName() and pay(). I would not need to change PaymentMethod or the checkout() function at all.
