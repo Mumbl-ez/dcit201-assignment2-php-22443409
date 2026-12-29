@@ -102,3 +102,38 @@ checkout() type-hints the PaymentMethod interface instead of a specific class. A
 
 Adding a new payment type (e.g., a Gift Voucher):
 To support a new payment method, I would only need to create a new class (e.g., GiftVoucher) that implements PaymentMethod and defines getName() and pay(). I would not need to change PaymentMethod or the checkout() function at all.
+
+
+## Question 4: Abstraction (`q4-abstraction`)
+
+### Output
+```text
+# Semester Results (CSV)
+Course,Score,Grade
+DCIT 201,85,A
+MATH 223,72,B
+STAT 221,66,C+
+Generated: 2026-12-29 01:48:45 | Total rows: 3
+
+=== Semester Results (Text) ===
+- DCIT 201   | Score:  85 | Grade: A
+- MATH 223   | Score:  72 | Grade: B
+- STAT 221   | Score:  66 | Grade: C+
+Generated: 2026-12-29 01:48:45 | Total rows: 3
+```
+
+### Answer
+Why export() is final while formatHeader() and formatRow() are abstract: 
+Making export() final enforces a consistent export workflow (header → rows → footer) across every subclass so no child class can accidentally skip a step or break the structure. Making formatHeader() and formatRow() abstract forces each concrete subclass (CsvExporter, TextExporter) to provide its own formatting rules without altering the overall process.
+
+Roles of the interface, abstract class and trait
+Interface (Exportable): Defines a strict contract—any class implementing it must provide an export(array $rows): string method.
+
+Abstract class (ReportExporter): Provides shared structure, state ($title), and a fixed template method (export()), while leaving format-specific details abstract for subclasses to implement.
+
+Trait (Timestampable): Enables horizontal code reuse by mixing the getTimestamp() helper method into ReportExporter without using up inheritance.
+
+
+## AI Tool Usage Statement
+
+I used an AI assistant (Gemini) while working on this assignment to help me set up the repository structure, install and locate the PHP CLI interpreter on Windows, troubleshoot errors in IntelliJ IDEA and PowerShell, draft the explanations and formatting for this README.md file. I ran, tested, and verified the code and outputs locally for each question before committing them to GitHub.
